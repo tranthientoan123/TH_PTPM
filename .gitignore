@@ -1,2 +1,8 @@
 Lab1/BaoCao/
 Lab1/BaiTap4/
+Lab3/BaoCao/
+Lab3/lib/
+Lab3/bin/
+Lab3/coverage/
+*.exec
+Lab3/coverage.csv
