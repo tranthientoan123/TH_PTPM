@@ -30,13 +30,15 @@ public class Triangle {
    *     1 nếu là tam giác cân, 2 nếu là tam giác đều
    */
   public int isTriangle() {
-    int result = 0;
+    final int result;
     if ((sideA + sideB <= sideC) || (sideA + sideC <= sideB) || (sideB + sideC <= sideA)) {
       result = -1;
     } else if (sideA == sideB && sideB == sideC) {
       result = 2;
     } else if (sideA == sideB || sideA == sideC || sideB == sideC) {
       result = 1;
+    } else {
+      result = 0;
     }
     return result;
   }
