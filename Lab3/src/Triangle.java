@@ -1,29 +1,43 @@
+/**
+ * Lớp Triangle biểu diễn một tam giác với độ dài 3 cạnh.
+ */
 public class Triangle {
 
-	private double a;
-	private double b;
-	private double c;
+  /** Độ dài cạnh thứ nhất. */
+  private final double sideA;
+  /** Độ dài cạnh thứ hai. */
+  private final double sideB;
+  /** Độ dài cạnh thứ ba. */
+  private final double sideC;
 
-	public Triangle(double a, double b, double c) {
-		this.a = a;
-		this.b = b;
-		this.c = c;
-	}
+  /**
+   * Khởi tạo tam giác với độ dài 3 cạnh.
+   *
+   * @param canhA độ dài cạnh thứ nhất
+   * @param canhB độ dài cạnh thứ hai
+   * @param canhC độ dài cạnh thứ ba
+   */
+  public Triangle(final double canhA, final double canhB, final double canhC) {
+    this.sideA = canhA;
+    this.sideB = canhB;
+    this.sideC = canhC;
+  }
 
-	public int isTriangle() {
-
-		if ((a + b <= c) || (a + c <= b) || (b + c <= a)) {
-			return -1;
-		}
-
-		if (a == b && b == c) {
-			return 2;
-		}
-
-		if (a == b || a == c || b == c) {
-			return 1;
-		}
-
-		return 0;
-	}
+  /**
+   * Kiểm tra 3 cạnh có tạo thành tam giác hay không và đó là loại tam giác nào.
+   *
+   * @return -1 nếu không phải tam giác, 0 nếu là tam giác thường,
+   *     1 nếu là tam giác cân, 2 nếu là tam giác đều
+   */
+  public int isTriangle() {
+    int result = 0;
+    if ((sideA + sideB <= sideC) || (sideA + sideC <= sideB) || (sideB + sideC <= sideA)) {
+      result = -1;
+    } else if (sideA == sideB && sideB == sideC) {
+      result = 2;
+    } else if (sideA == sideB || sideA == sideC || sideB == sideC) {
+      result = 1;
+    }
+    return result;
+  }
 }
